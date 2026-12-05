@@ -567,6 +567,24 @@ main { padding: 6px 0 calc(28px + var(--safe-bottom)); }
 .cal-list li { font-size: .9rem; overflow-wrap: anywhere; }
 .cal-source { font-family: var(--mono); font-weight: 700; }
 
+/* Progress view: daily momentum card */
+.progress-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.progress-card-copy { flex: 1 1 220px; min-width: 0; }
+.progress-card-copy h3 { margin: 0 0 4px; font-size: 1rem; }
+.progress-card-copy p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+.progress-card .reminder-row { flex: 0 1 auto; }
+
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
 .center { text-align: center; }
 .hidden { display: none !important; }
