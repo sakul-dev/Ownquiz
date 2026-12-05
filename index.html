@@ -36,7 +36,7 @@
         <button class="tab active" data-mode="flashcards" type="button">Flashcards</button>
         <button class="tab" data-mode="quiz" type="button">Quiz</button>
         <button class="tab" data-mode="browse" type="button">Browse</button>
-        <button class="tab" data-mode="calendar" type="button">Calendar</button>
+        <button class="tab" data-mode="calendar" type="button">Progress</button>
       </div>
       <label class="filter">Section
         <select id="sectionFilter"></select>
@@ -45,13 +45,6 @@
         <select id="severityFilter"></select>
       </label>
       <button class="btn ghost" id="shuffleBtn" type="button">Shuffle: off</button>
-      <div class="filter reminder-filter hidden" id="reminderFilter">
-        <span>Daily reminder</span>
-        <div class="reminder-row">
-          <input type="time" id="reminderTime" value="18:00" aria-label="Daily reminder time">
-          <button class="btn ghost" id="reminderToggle" type="button" aria-pressed="false">Off</button>
-        </div>
-      </div>
       <button class="btn ghost" id="resetBtn" type="button">Reset progress</button>
       <label class="filter">Saved
         <select id="savedSelect" title="Load a previously imported Markdown file"></select>
@@ -148,6 +141,16 @@
       <p class="cal-summary" id="calSummary"></p>
       <div id="calendarGrid" class="calendar-grid"></div>
       <div id="calendarDetail" class="calendar-detail"></div>
+      <div class="progress-card hidden" id="reminderFilter">
+        <div class="progress-card-copy">
+          <h3>Daily Momentum</h3>
+          <p>Keep your streak going with a daily nudge to review your slides.</p>
+        </div>
+        <div class="reminder-row">
+          <input type="time" id="reminderTime" value="18:00" aria-label="Daily reminder time">
+          <button class="btn ghost" id="reminderToggle" type="button" aria-pressed="false">Off</button>
+        </div>
+      </div>
     </section>
   </div>
 </main>
