@@ -55,9 +55,5 @@ function setupMenuEvents() {
   }
 
   // The drawer stays open while options are selected; only the X (the
-  // toggle button) closes it. It is collapsed when the layout no longer
-  // needs a drawer.
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 900) closeMenu();
-  });
+  // toggle button) closes it.
 }

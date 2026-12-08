@@ -629,58 +629,21 @@ main { padding: 6px 0 calc(28px + var(--safe-bottom)); }
   .browse-tools input { flex: 1 1 220px; }
   .browse-item summary { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; }
   .browse-item .loc { white-space: nowrap; }
-  .toolbar { width: min(420px, 100%); left: auto; border-left: 1px solid var(--border); border-bottom: 0; border-radius: var(--radius) 0 0 var(--radius); }
+  .toolbar {
+    width: min(420px, 100%);
+    left: auto;
+    transform: translateX(16px);
+    border-left: 1px solid var(--border);
+    border-bottom: 0;
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+  .toolbar.open { transform: none; }
 }
 
-/* Desktop: inline toolbar, hamburger hidden */
+/* Desktop: roomier layout; the menu stays a right-side drawer */
 @media (min-width: 901px) {
   :root { --header-content: 76px; --header-height: calc(var(--safe-top) + var(--header-content)); }
-  .header-row { flex-wrap: wrap; gap: 14px; padding-top: 16px; padding-bottom: 16px; }
-  .menu-toggle { display: none; }
-  .menu-overlay { display: none; }
-  .menu-head { display: none; }
-  body.menu-open { overflow: auto; }
-  .toolbar {
-    position: static;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    width: auto;
-    max-height: none;
-    overflow: visible;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    pointer-events: auto;
-    transition: none;
-  }
-  .tabs { display: contents; }
-  .tab {
-    flex: 0 0 auto;
-    min-height: 0;
-    padding: 8px 14px;
-    font-size: .85rem;
-    border-radius: 999px;
-    text-align: center;
-    justify-content: center;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-  }
-  .tab.active { border-color: var(--accent); box-shadow: none; }
-  .tab-toggle { display: none; }
-  .selection-body, .selection-body.is-collapsed { display: contents; }
-  .filter { flex-direction: row; align-items: center; gap: 6px; }
-  select { width: auto; min-height: 0; font-size: .82rem; padding: 8px 10px; max-width: 260px; }
-  input[type="time"] { width: auto; min-height: 0; font-size: .82rem; padding: 8px 10px; }
-  .toolbar .btn { width: auto; min-height: 0; padding: 9px 14px; font-size: .85rem; }
-  .toolbar .filter select { flex: 0 0 auto; }
+  .header-row { padding-top: 16px; padding-bottom: 16px; }
   .face { padding: 30px; }
   .swipe-hint { font-size: .8rem; }
 }
