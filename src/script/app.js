@@ -1,13 +1,15 @@
 'use strict';
 
 function setMode(mode) {
-  state.mode = mode;
+  // The import view is a utility screen: keep the last content mode so the
+  // app reopens on it and returns to it after importing.
+  if (mode !== 'import') state.mode = mode;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.mode === mode));
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('hidden', v.id !== 'view-' + mode));
   if (mode === 'flashcards') renderFlashcard();
   else if (mode === 'quiz') startQuiz();
   else if (mode === 'calendar') renderCalendar();
-  else renderBrowse();
+  else if (mode === 'browse') renderBrowse();
   saveProgress();
   closeMenu();
 }

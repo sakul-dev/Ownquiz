@@ -211,7 +211,7 @@ body.menu-open { overflow: hidden; }
 .menu-title { font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
   gap: 4px;
   padding: 4px;
   background: var(--surface-2);
@@ -506,6 +506,11 @@ main { padding: 6px 0 calc(28px + var(--safe-bottom)); }
 .quiz-card .btn { margin-top: 18px; }
 .summary { text-align: center; }
 .big-score { font-size: 3rem; font-weight: 800; letter-spacing: -.02em; margin: 10px 0; }
+
+/* Import */
+.import-panel { display: flex; flex-direction: column; gap: 14px; max-width: 520px; }
+.import-panel h2 { margin: 0; }
+.import-panel p { margin: 0; }
 
 /* Browse */
 .browse-tools { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }

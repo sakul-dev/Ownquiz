@@ -37,6 +37,7 @@
         <button class="tab" data-mode="quiz" type="button">Quiz</button>
         <button class="tab" data-mode="browse" type="button">Browse</button>
         <button class="tab" data-mode="calendar" type="button">Progress</button>
+        <button class="tab" data-mode="import" type="button">Import</button>
       </div>
       <label class="filter">Section
         <select id="sectionFilter"></select>
@@ -46,11 +47,6 @@
       </label>
       <button class="btn ghost" id="shuffleBtn" type="button">Shuffle: off</button>
       <button class="btn ghost" id="resetBtn" type="button">Reset progress</button>
-      <label class="filter">Saved
-        <select id="savedSelect" title="Load a previously imported Markdown file"></select>
-      </label>
-      <button class="btn primary" id="importBtn" type="button" title="Import your own Markdown reference">Import Markdown</button>
-      <input type="file" id="importInput" accept=".md,text/markdown,text/plain" class="hidden">
     </div>
   </div>
 </header>
@@ -130,6 +126,18 @@
         <input id="browseSearch" type="search" placeholder="Search names, labels, or text…">
       </div>
       <div id="browseList"></div>
+    </section>
+
+    <section id="view-import" class="view hidden">
+      <div class="panel import-panel">
+        <h2>Import Markdown</h2>
+        <p class="muted">Open a previously imported file or import a new Markdown reference.</p>
+        <label class="filter">Saved
+          <select id="savedSelect" title="Load a previously imported Markdown file"></select>
+        </label>
+        <button class="btn primary" id="importBtn" type="button" title="Import your own Markdown reference">Import Markdown</button>
+        <input type="file" id="importInput" accept=".md,text/markdown,text/plain" class="hidden">
+      </div>
     </section>
 
     <section id="view-calendar" class="view hidden">
