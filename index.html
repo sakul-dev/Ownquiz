@@ -37,16 +37,22 @@
         <button class="tab" data-mode="quiz" type="button">Quiz</button>
         <button class="tab" data-mode="browse" type="button">Browse</button>
         <button class="tab" data-mode="calendar" type="button">Progress</button>
+        <button class="tab tab-toggle" id="selectionToggle" type="button" aria-expanded="true" aria-controls="selectionBody">
+          <span>Study selection</span>
+          <span class="tab-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="selection-body" id="selectionBody">
+          <label class="filter">Section
+            <select id="sectionFilter"></select>
+          </label>
+          <label class="filter">Importance
+            <select id="severityFilter"></select>
+          </label>
+          <button class="btn ghost" id="shuffleBtn" type="button">Shuffle: off</button>
+          <button class="btn ghost" id="resetBtn" type="button">Reset progress</button>
+        </div>
         <button class="tab" data-mode="import" type="button">Import</button>
       </div>
-      <label class="filter">Section
-        <select id="sectionFilter"></select>
-      </label>
-      <label class="filter">Importance
-        <select id="severityFilter"></select>
-      </label>
-      <button class="btn ghost" id="shuffleBtn" type="button">Shuffle: off</button>
-      <button class="btn ghost" id="resetBtn" type="button">Reset progress</button>
     </div>
   </div>
 </header>

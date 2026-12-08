@@ -11,7 +11,6 @@ function setMode(mode) {
   else if (mode === 'calendar') renderCalendar();
   else if (mode === 'browse') renderBrowse();
   saveProgress();
-  closeMenu();
 }
 
 function refreshView() {
@@ -41,7 +40,7 @@ function setupEvents() {
 
   document.getElementById('tabs').addEventListener('click', e => {
     const tab = e.target.closest('.tab');
-    if (tab) setMode(tab.dataset.mode);
+    if (tab && tab.dataset.mode) setMode(tab.dataset.mode);
   });
 
   document.getElementById('sectionFilter').addEventListener('change', e => {

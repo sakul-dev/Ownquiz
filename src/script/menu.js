@@ -44,18 +44,19 @@ function setupMenuEvents() {
     });
   }
 
-  const menuOverlay = document.getElementById('menuOverlay');
-  if (menuOverlay) menuOverlay.addEventListener('click', closeMenu);
+  const selectionToggle = document.getElementById('selectionToggle');
+  const selectionBody = document.getElementById('selectionBody');
+  if (selectionToggle && selectionBody) {
+    selectionToggle.addEventListener('click', () => {
+      const expanded = selectionToggle.getAttribute('aria-expanded') === 'true';
+      selectionToggle.setAttribute('aria-expanded', String(!expanded));
+      selectionBody.classList.toggle('is-collapsed', expanded);
+    });
+  }
 
-  document.addEventListener('click', e => {
-    if (!toolbar.classList.contains('open')) return;
-    if (toolbar.contains(e.target) || menuToggle.contains(e.target)) return;
-    if (e.target === menuOverlay) return;
-    closeMenu();
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeMenu();
-  });
+  // The drawer stays open while options are selected; only the X (the
+  // toggle button) closes it. It is collapsed when the layout no longer
+  // needs a drawer.
   window.addEventListener('resize', () => {
     if (window.innerWidth > 900) closeMenu();
   });
